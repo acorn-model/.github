@@ -18,7 +18,7 @@ flowchart LR
     weather["Weather<br/>(observed, or from<br/>any climate model)"]
     correction["temperature-correction<br/>(for climate simulations)"]
     load["NYLoadModel.jl"]
-    cf["RenewableCF.jl"]
+    cf["GridWeather.jl"]
     genx["GenX portfolio"]
     genxtools["GenXTools.jl"]
     other["Portfolio from<br/>another model"]
@@ -41,7 +41,7 @@ flowchart LR
 |---|---|---|
 | [ACORN.jl](https://github.com/acorn-model/ACORN.jl) | simulates the grid's operation, hour by hour | |
 | [NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl) | predicts hourly load from temperature, for New York's zones, ISO-NE, PJM and Ontario | load, with separate parts for electric heating and vehicles |
-| [RenewableCF.jl](https://github.com/acorn-model/RenewableCF.jl) | computes hourly wind and solar output at any list of sites, from hourly weather tables made from any gridded dataset | wind and solar output, as a share of capacity |
+| [GridWeather.jl](https://github.com/acorn-model/GridWeather.jl) | computes hourly wind and solar output at any list of sites, from hourly weather tables made from any gridded dataset | wind and solar output, as a share of capacity |
 | [temperature-correction](https://github.com/acorn-model/temperature-correction) | corrects a climate product's temperatures to the ERA5 reanalysis | zone temperatures, for the load model and, once converted, for ACORN.jl's options for outages and capacity by temperature |
 | [GenXTools.jl](https://github.com/acorn-model/GenXTools.jl) | turns a portfolio from the GenX capacity-expansion model into units at ACORN.jl's buses | generators, storage and transmission limits |
 | [ny-energy-transition](https://github.com/acorn-model/ny-energy-transition) | a study that runs GenX portfolios for 2040 through historical and future weather | |
