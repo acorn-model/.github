@@ -5,8 +5,8 @@ portfolios of generation and storage, in historical weather and in simulated fut
 
 At the center is [ACORN.jl](https://github.com/acorn-model/ACORN.jl) (A Climate-informed Operational Reliability
 Network), an hourly production-cost model. It simulates the least-cost operation of a given portfolio through a year of
-weather. It reports unserved energy, generation, trade with the neighboring grids, emissions and, as an option, prices.
-Most of the other repositories prepare its inputs.
+weather, which can come from any observed dataset or climate model. It reports unserved energy, generation, trade with
+the neighboring grids, emissions and, as an option, prices. Most of the other repositories prepare its inputs.
 
 **Start with the [documentation](https://acorn-model.github.io/ACORN.jl/stable/)**. ACORN.jl includes an example with all of its inputs, which runs without the other packages.
 
@@ -14,11 +14,13 @@ Most of the other repositories prepare its inputs.
 
 ```mermaid
 flowchart LR
-    weather["Weather<br/>(observed or simulated)"]
+    weather["Weather<br/>(observed, or from<br/>any climate model)"]
     correction["temperature-correction<br/>(for climate simulations)"]
     load["NYLoadModel.jl"]
-    cf["RenewableCF.jl"]
-    gen["Generation portfolio<br/>(modeled or otherwise)"]
+    cf["GridWeather.jl"]
+    genx["GenX portfolio"]
+    genxtools["GenXTools.jl"]
+    other["Portfolio from<br/>another model"]
     acorn["ACORN.jl"]
     results["Hourly results"]
 
@@ -36,7 +38,7 @@ flowchart LR
 |---|---|---|
 | [ACORN.jl](https://github.com/acorn-model/ACORN.jl) | simulates the grid's operation, hour by hour | |
 | [NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl) | predicts hourly load from temperature, for New York's zones, ISO-NE, PJM and Ontario | load, with separate parts for electric heating and vehicles |
-| [RenewableCF.jl](https://github.com/acorn-model/RenewableCF.jl) | computes hourly wind and solar output from weather, for any list of sites | wind and solar output, as a share of capacity |
+| [GridWeather.jl](https://github.com/acorn-model/GridWeather.jl) | computes hourly wind and solar output at any list of sites, from hourly weather tables made from any gridded dataset | wind and solar output, as a share of capacity |
 | [temperature-correction](https://github.com/acorn-model/temperature-correction) | corrects a climate product's temperatures to the ERA5 reanalysis | zone temperatures, for the load model and, once converted, for ACORN.jl's options for outages and capacity by temperature |
 
 ACORN.jl depends on none of the other packages. It reads its inputs from CSV files, so you can replace any package with
