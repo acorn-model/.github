@@ -8,8 +8,7 @@ Network), an hourly production-cost model. It simulates the least-cost operation
 weather, which can come from any observed dataset or climate model. It reports unserved energy, generation, trade with
 the neighboring grids, emissions and, as an option, prices. Most of the other repositories prepare its inputs.
 
-**Start with the [documentation](https://acorn-model.github.io/ACORN.jl/stable/)**. ACORN.jl includes an example with
-all of its inputs, which runs without the other packages.
+**Start with the [documentation](https://acorn-model.github.io/ACORN.jl/stable/)**. ACORN.jl includes an example with all of its inputs, which runs without the other packages.
 
 ## How the packages fit together
 
@@ -28,12 +27,10 @@ flowchart LR
     weather --> correction
     correction -- "temperature" --> load
     correction -- "temperature" --> acorn
-    weather -- "wind, sunlight" --> cf
+    weather -- "wind, irradiance" --> cf
     load -- "load" --> acorn
     cf -- "wind and solar output" --> acorn
-    genx --> genxtools
-    genxtools -- "units, storage, limits" --> acorn
-    other -. "ACORN's input tables" .-> acorn
+    gen -. "ACORN's input tables" .-> acorn
     acorn --> results
 ```
 
@@ -43,25 +40,21 @@ flowchart LR
 | [NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl) | predicts hourly load from temperature, for New York's zones, ISO-NE, PJM and Ontario | load, with separate parts for electric heating and vehicles |
 | [GridWeather.jl](https://github.com/acorn-model/GridWeather.jl) | computes hourly wind and solar output at any list of sites, from hourly weather tables made from any gridded dataset | wind and solar output, as a share of capacity |
 | [temperature-correction](https://github.com/acorn-model/temperature-correction) | corrects a climate product's temperatures to the ERA5 reanalysis | zone temperatures, for the load model and, once converted, for ACORN.jl's options for outages and capacity by temperature |
-| [GenXTools.jl](https://github.com/acorn-model/GenXTools.jl) | turns a portfolio from the GenX capacity-expansion model into units at ACORN.jl's buses | generators, storage and transmission limits |
-| [ny-energy-transition](https://github.com/acorn-model/ny-energy-transition) | a study that runs GenX portfolios for 2040 through historical and future weather | |
 
 ACORN.jl depends on none of the other packages. It reads its inputs from CSV files, so you can replace any package with
-your own data or another tool. Hydro output and fuel prices come from outside these packages.
-[Inputs](https://acorn-model.github.io/ACORN.jl/stable/inputs/) describes each file.
+your own data or another tool. For example, generating and transmission capacity expansion portfolios from a model such as GenX can be imported and downscaled into ACORN using [[GenXTools.jl](https://github.com/acorn-model/GenXTools.jl). Hydro generation potentials and fuel prices must be supplied from external sources.
+[Inputs](https://acorn-model.github.io/ACORN.jl/stable/inputs/) describes each input file.
 
 ## Portfolios from other models
 
-ACORN.jl does not choose what to build. A portfolio comes from another model, or from tables that you write.
+ACORN.jl does not choose what to build. Generation portfolios can be imported from another model or can be supplied exogenously as a custom scenario.
 
-| Source | Status |
+| Model | Status |
 |---|---|
 | [GenX](https://github.com/GenXProject/GenX.jl) | available, with GenXTools.jl |
 | [C4](https://github.com/NatLabRockies/C4.jl) | planned |
-| Any other model, or your own portfolio | write ACORN.jl's tables of units and storage |
 
-The GenX portfolios are for eight New York zones, and ACORN.jl's network has 46 buses, so GenXTools.jl chooses a bus for
-each new plant. A package for another model has to make the same choice.
+There are some choices required in adding new model import tools. For example, GenX portfolios are typically aggregated across eight New York zones, while ACORN.jl's network has 46 buses, so GenXTools.jl chooses a bus for each new plant. A package for another model has to make the same choice.
 
 ## Status
 
